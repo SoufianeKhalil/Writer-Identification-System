@@ -1,0 +1,46 @@
+2026-03-13 04:43:46,909 - __main__ - INFO - Starting Writer Identification Backend...
+2026-03-13 04:43:51,182 - __main__ - INFO - All dependencies imported successfully
+2026-03-13 04:43:51,183 - __main__ - INFO - Directory uploads exists
+2026-03-13 04:43:51,183 - __main__ - INFO - Directory services exists
+2026-03-13 04:43:51,184 - __main__ - INFO - Directory utils exists
+2026-03-13 04:43:51,184 - __main__ - INFO - Directory models exists
+2026-03-13 04:43:51,185 - __main__ - INFO - Starting FastAPI server on http://localhost:8000
+2026-03-13 04:43:51,185 - __main__ - INFO - API Documentation: http://localhost:8000/docs
+2026-03-13 04:43:51,186 - __main__ - INFO - Health Check: http://localhost:8000/health
+2026-03-13 04:43:56,142 - services.svm_service - INFO - Mock SVM model initialized
+2026-03-13 04:43:56,143 - services.svm_service - INFO - Train accuracy: 0.9825
+2026-03-13 04:43:56,144 - services.svm_service - INFO - Test accuracy: 0.0450
+2026-03-13 04:49:07,883 - services.svm_service - INFO - Mock SVM model initialized
+2026-03-13 04:49:07,884 - services.svm_service - INFO - Train accuracy: 0.9825
+2026-03-13 04:49:07,885 - services.svm_service - INFO - Test accuracy: 0.0450
+2026-03-13 04:49:16,697 - services.svm_service - INFO - Mock SVM model initialized
+2026-03-13 04:49:16,698 - services.svm_service - INFO - Train accuracy: 0.9825
+2026-03-13 04:49:16,698 - services.svm_service - INFO - Test accuracy: 0.0450
+2026-03-13 04:49:25,860 - services.svm_service - INFO - Mock SVM model initialized
+2026-03-13 04:49:25,861 - services.svm_service - INFO - Train accuracy: 0.9825
+2026-03-13 04:49:25,861 - services.svm_service - INFO - Test accuracy: 0.0450
+2026-03-13 04:53:26,532 - main - INFO - === PREDICTION REQUEST RECEIVED ===
+2026-03-13 04:53:26,533 - main - INFO - File object: UploadFile(filename='img3.png', size=42947, headers=Headers({'content-disposition': 'form-data; name="file"; filename="img3.png"', 'content-type': 'image/png'}))
+2026-03-13 04:53:26,534 - main - INFO - File filename: img3.png
+2026-03-13 04:53:26,535 - main - INFO - File content_type: image/png
+2026-03-13 04:53:26,535 - main - INFO - File size: 42947
+2026-03-13 04:53:26,536 - main - INFO - Parameters: radius=1, n_points=8, use_pca=False, n_components=None
+2026-03-13 04:53:26,536 - main - INFO - Attempting to save file to: uploads\20260313_045326_img3.png
+2026-03-13 04:53:26,589 - main - INFO - Read 42947 bytes from file
+2026-03-13 04:53:26,590 - main - INFO - File successfully saved to: uploads\20260313_045326_img3.png
+2026-03-13 04:53:26,590 - main - INFO - Verified file exists with size: 42947 bytes
+2026-03-13 04:53:26,607 - main - INFO - Starting image preprocessing...
+2026-03-13 04:53:26,689 - main - INFO - Image preprocessed successfully, shape: (256, 256)
+2026-03-13 04:53:26,689 - main - INFO - Extracting LBP features...
+2026-03-13 04:53:26,707 - main - INFO - LBP features extracted, length: 10
+2026-03-13 04:53:26,707 - main - INFO - Making prediction...
+2026-03-13 04:53:26,708 - services.svm_service - ERROR - Error making prediction: X has 10 features, but SVC is expecting 100 features as input.
+2026-03-13 04:53:26,712 - services.svm_service - ERROR - Error getting confidence: X has 10 features, but SVC is expecting 100 features as input.
+2026-03-13 04:53:26,713 - main - INFO - Prediction completed: writer_id=Writer_38, confidence=0.9205998512585741
+2026-03-13 04:53:26,717 - main - INFO - Temporary file removed: uploads\20260313_045326_img3.png
+2026-03-13 04:53:26,717 - main - ERROR - Error in prediction: invalid literal for int() with base 10: np.str_('Writer_38')
+Traceback (most recent call last):
+  File "C:\WriterIdentification\backend\main.py", line 224, in predict_writer
+    writer_id=int(prediction[0]),
+              ~~~^^^^^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: np.str_('Writer_38')
